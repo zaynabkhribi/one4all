@@ -1,4 +1,6 @@
 // Crée le compte admin et des données d'exemple : npm run seed
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
 const mongoose = require('mongoose');
 const connectDB = require('./config/db');

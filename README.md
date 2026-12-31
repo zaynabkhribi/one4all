@@ -1,7 +1,7 @@
 # One4All
 
 Plateforme web de gestion d'un club universitaire (stack MERN).
-
+c 
 ## Fonctionnalités
 
 Les visiteurs consultent les événements. Les membres créent un compte, reçoivent une carte de membre, s'inscrivent aux événements, donnent un avis et interrogent un assistant Gemini. L'administrateur gère les événements, les ateliers et les membres.
