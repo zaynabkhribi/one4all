@@ -80,7 +80,7 @@ export default function Admin() {
             {events.map((ev) => <option key={ev._id} value={ev._id}>{ev.title}</option>)}
           </select>
           <input name="title" placeholder="Titre" value={workshop.title} onChange={changeWorkshop} required />
-          <input name="speaker" placeholder="Intervenant" value={workshop.speaker} onChange={changeWorkshop} required />
+          <input name="speaker" placeholder="Formateur de l’atelier" value={workshop.speaker} onChange={changeWorkshop} required />
           <input type="time" name="startTime" value={workshop.startTime} onChange={changeWorkshop} required />
           <input name="room" placeholder="Salle" value={workshop.room} onChange={changeWorkshop} />
           <button className="btn">Ajouter</button>
@@ -90,11 +90,13 @@ export default function Admin() {
       <h2>Événements</h2>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Titre</th><th>Date</th><th>Inscrits</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Titre</th><th>Club</th><th>Formateur</th><th>Date</th><th>Inscrits</th><th>Actions</th></tr></thead>
           <tbody>
             {events.map((ev) => (
               <tr key={ev._id}>
                 <td>{ev.title}</td>
+                <td>{ev.club || '-'}</td>
+                <td>{ev.trainer || '-'}</td>
                 <td>{formatDate(ev.date)}</td>
                 <td>{ev.participants.length} / {ev.capacity}</td>
                 <td className="row">

@@ -30,7 +30,7 @@ async function askAssistant(req, res) {
         .filter((w) => w.event.equals(e._id))
         .map((w) => `${w.title} à ${w.startTime} avec ${w.speaker}`)
         .join(' ; ');
-      return `- ${e.title} (${e.type}), ${e.date.toISOString().slice(0, 10)}, ${e.location}. ${e.description} Places restantes : ${e.capacity - e.participants.length}. Ateliers : ${ateliers || 'aucun'}.`;
+      return `- ${e.title} (${e.type}), ${e.date.toISOString().slice(0, 10)}, ${e.location}. Club : ${e.club || 'non précisé'}. Formateur : ${e.trainer || 'non précisé'}. ${e.description} Places restantes : ${e.capacity - e.participants.length}. Ateliers : ${ateliers || 'aucun'}.`;
     })
     .join('\n');
 

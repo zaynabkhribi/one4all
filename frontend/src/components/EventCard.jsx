@@ -16,6 +16,8 @@ export default function EventCard({ event }) {
       <div className="card-body">
         <span className="badge">{event.type}</span>
         <h3>{event.title}</h3>
+        {event.club && <p><strong>Club :</strong> {event.club}</p>}
+        {event.trainer && <p><strong>Formateur :</strong> {event.trainer}</p>}
         <p className="muted">{formatDate(event.date)} · {event.location}</p>
         <p className="muted">{places > 0 ? `${places} places restantes` : 'Complet'}</p>
         <Link to={`/evenements/${event._id}`} className="btn">Voir les détails</Link>

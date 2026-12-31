@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-const EMPTY = { title: '', description: '', type: 'workshop', date: '', location: '', capacity: 50, imageUrl: '' };
+const EMPTY = { title: '', description: '', type: 'workshop', date: '', location: '', capacity: 50, imageUrl: '', club: '', trainer: '' };
 
 // Formulaire contrôlé, utilisé pour créer et pour modifier
 export default function EventForm({ initial, onSubmit, onCancel }) {
-  const [form, setForm] = useState(initial ? { ...initial, date: initial.date.slice(0, 10) } : EMPTY);
+  const [form, setForm] = useState(initial ? { ...EMPTY, ...initial, date: initial.date.slice(0, 10) } : EMPTY);
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = async (e) => {
@@ -24,6 +24,14 @@ export default function EventForm({ initial, onSubmit, onCancel }) {
         <option value="congres">Congrès</option>
         <option value="autre">Autre</option>
       </select>
+      <input name="club" list="clubs" placeholder="Club organisateur (ex : IEEE)" value={form.club} onChange={change} required />
+      <datalist id="clubs">
+        <option value="IEEE" />
+        <option value="ACM" />
+        <option value="Microsoft" />
+      </datalist>
+      <input name="trainer" placeholder="Formateur" value={form.trainer} onChange={change}
+        required={form.type === 'workshop' || form.type === 'bootcamp'} />
       <input type="date" name="date" value={form.date} onChange={change} required />
       <input name="location" placeholder="Lieu" value={form.location} onChange={change} required />
       <input type="number" min="1" name="capacity" value={form.capacity} onChange={change} />

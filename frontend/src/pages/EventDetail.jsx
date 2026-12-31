@@ -59,6 +59,8 @@ export default function EventDetail() {
           <span className="badge">{event.type}</span>
           <h1>{event.title}</h1>
           <p className="muted">{formatDate(event.date)} · {event.location}</p>
+          {event.club && <p><strong>Club :</strong> {event.club}</p>}
+          {event.trainer && <p><strong>Formateur :</strong> {event.trainer}</p>}
           <p>{event.description}</p>
           <p className="muted">Inscrits : {event.participants.length} sur {event.capacity} places</p>
           {joined ? (

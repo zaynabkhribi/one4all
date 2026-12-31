@@ -4,7 +4,7 @@ const Review = require('../models/Review');
 const MemberCard = require('../models/MemberCard');
 
 // Champs que l'admin a le droit d'écrire (participants est exclu)
-const FIELDS = ['title', 'description', 'type', 'date', 'location', 'imageUrl', 'capacity'];
+const FIELDS = ['title', 'description', 'type', 'date', 'location', 'imageUrl', 'capacity', 'club', 'trainer'];
 const pickFields = (body = {}) =>
   Object.fromEntries(FIELDS.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]));
 
