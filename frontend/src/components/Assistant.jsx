@@ -22,7 +22,7 @@ export default function Assistant() {
 
   return (
     <section className="card form">
-      <h3>Assistant du club (Gemini)</h3>
+      <h3>AFO, l’assistant du club</h3>
       <form className="row" onSubmit={ask}>
         <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={300}
           placeholder="Quel est le prochain bootcamp ?" required />
